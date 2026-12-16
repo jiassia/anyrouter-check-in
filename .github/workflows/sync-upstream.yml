@@ -1,0 +1,20 @@
+name: 同步上游 fork
+
+on:
+  schedule:
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 同步上游 main 到本 fork
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          gh repo sync ${{ github.repository }} --source millylee/anyrouter-check-in --branch main
+          echo "fork synced"
